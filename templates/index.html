@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Langlauf">
+  <title>Langlauf-Planer</title>
+  <style>
+    :root { --fg:#1b2430; --muted:#6b7684; --line:#e3e7ec; --accent:#1f6feb; --bg:#f6f8fa; }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+           color:var(--fg); background:var(--bg); }
+    main { max-width: 640px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.3rem; margin: 4px 0 12px; }
+    form { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+    input[type=text] { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:8px; }
+    .seg { display:flex; gap:8px; margin:10px 0; }
+    .seg label { flex:1; text-align:center; padding:9px; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+    .seg input { display:none; }
+    .seg input:checked + span { font-weight:600; color:var(--accent); }
+    .seg label:has(input:checked) { border-color:var(--accent); background:#eef4ff; }
+    button { width:100%; font-size:16px; padding:11px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; }
+    .meta { color:var(--muted); font-size:.85rem; margin:12px 2px; }
+    .error { background:#fdecea; color:#8a1c12; padding:10px; border-radius:8px; margin-top:12px; }
+    ol { list-style:none; padding:0; margin:0; }
+    li { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px;
+         display:grid; grid-template-columns: 1fr auto; gap:2px 12px; }
+    .name { font-weight:600; }
+    .time { font-weight:700; font-size:1.1rem; text-align:right; }
+    .km { color:var(--fg); }
+    .sub { color:var(--muted); font-size:.85rem; }
+    .links { grid-column: 1 / -1; display:flex; gap:14px; margin-top:6px; font-size:.9rem; }
+    a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Langlauf-Planer</h1>
+  <form method="get">
+    <input type="text" name="address" value="{{ address }}" placeholder="Startadresse, z.B. Bahnhofplatz Bern" required>
+    <div class="seg">
+      <label><input type="radio" name="technique" value="skating" {% if technique == 'skating' %}checked{% endif %}><span>Skating</span></label>
+      <label><input type="radio" name="technique" value="classic" {% if technique == 'classic' %}checked{% endif %}><span>Klassisch</span></label>
+    </div>
+    <button type="submit">Offene Loipen suchen</button>
+  </form>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  {% if rows is not none %}
+    <p class="meta">
+      {{ rows|length }} offene Gebiete ab {{ origin.name or address }} · geladen in {{ "%.1f"|format(seconds) }} s<br>
+      Fahrzeiten ohne Verkehr (OpenStreetMap). Live-Zeit: auf «Route» tippen.
+    </p>
+    <ol>
+    {% for r in rows %}
+      <li>
+        <span class="name">{{ r.name }}</span>
+        <span class="time">{% if r.minutes is not none %}{{ (r.minutes // 60)|int }}:{{ "%02d"|format((r.minutes % 60)|int) }} h{% else %}–{% endif %}</span>
+        <span class="km">{{ "%g"|format(r.open_km) }} von {{ "%g"|format(r.total_km) }} km offen</span>
+        <span class="sub" style="text-align:right">{% if r.distance_km %}{{ r.distance_km|round|int }} km{% endif %}</span>
+        <span class="sub" style="grid-column:1/-1">Bericht: {{ r.report_date }} · Ziel: {{ r.start_label }}{% if r.start_is_region %} (Ortszentrum){% endif %}</span>
+        <span class="links">
+          <a href="{{ r.maps }}" target="_blank">Route (Google Maps)</a>
+          <a href="{{ r.url }}" target="_blank">bergfex</a>
+        </span>
+      </li>
+    {% endfor %}
+    </ol>
+    {% if missing %}<p class="meta">Kein Startpunkt gefunden für: {{ missing|join(", ") }}</p>{% endif %}
+  {% endif %}
+</main>
+</body>
+</html>

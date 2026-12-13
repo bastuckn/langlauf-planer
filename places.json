@@ -1,0 +1,692 @@
+{
+  "Adelboden": {
+    "label": "Adelboden",
+    "lat": 46.4927213,
+    "lon": 7.5587618,
+    "source": "region"
+  },
+  "Aeschi - Aeschiried / Suldtal": {
+    "label": "Langlaufen auf der Wildbachspur",
+    "lat": 46.644871,
+    "lon": 7.7246923,
+    "source": "trail"
+  },
+  "Aletsch Arena": {
+    "label": "Fiesch",
+    "lat": 46.402946,
+    "lon": 8.1341501,
+    "source": "manual"
+  },
+  "Alpthal / Einsiedeln": {
+    "label": "Loipe Bolzberg",
+    "lat": 47.1236168,
+    "lon": 8.7373137,
+    "source": "trail"
+  },
+  "Alt St Johann-Wildhaus/Toggenburg": {
+    "label": "Wildhaus-Alt St. Johann",
+    "lat": 47.197228,
+    "lon": 9.3159183,
+    "source": "region"
+  },
+  "Alt St. Johann - Alp Sellamatt / Toggenburg": {
+    "label": "Panoramaloipe Alp Sellamatt",
+    "lat": 47.1820031,
+    "lon": 9.2963975,
+    "source": "trail"
+  },
+  "Amden-Arvenbüel": {
+    "label": "Arvenbüel",
+    "lat": 47.1474357,
+    "lon": 9.1731764,
+    "source": "region"
+  },
+  "Andermatt - Urserntal": {
+    "label": "Loipe Rettungspunkt 03 Andermatt - Reussen",
+    "lat": 46.6343868,
+    "lon": 8.5823196,
+    "source": "trail"
+  },
+  "Anzère": {
+    "label": "Anzère",
+    "lat": 46.2970711,
+    "lon": 7.3989488,
+    "source": "region"
+  },
+  "Arosa": {
+    "label": "Geeser Langlaufzentrum",
+    "lat": 46.7891203,
+    "lon": 9.6844177,
+    "source": "trail"
+  },
+  "Avers": {
+    "label": "Avers",
+    "lat": 46.4447099,
+    "lon": 9.5328849,
+    "source": "region"
+  },
+  "Beatenberg": {
+    "label": "Beatenberg",
+    "lat": 46.6932513,
+    "lon": 7.783279,
+    "source": "region"
+  },
+  "Bedretto": {
+    "label": "Bedretto",
+    "lat": 46.5059338,
+    "lon": 8.5114708,
+    "source": "region"
+  },
+  "Bergün - Filisur": {
+    "label": "Langlaufhütte Albulatal",
+    "lat": 46.6711923,
+    "lon": 9.6858137,
+    "source": "trail"
+  },
+  "Braunwald - Langlauf": {
+    "label": "Braunwald",
+    "lat": 46.9392639,
+    "lon": 8.9984978,
+    "source": "region"
+  },
+  "Brigels / Surselva": {
+    "label": "Breil/Brigels",
+    "lat": 46.7674063,
+    "lon": 9.0622332,
+    "source": "region"
+  },
+  "Bäretswil - Maiwinkel": {
+    "label": "Maiwinkel",
+    "lat": 47.3262456,
+    "lon": 8.8753549,
+    "source": "region"
+  },
+  "Campra": {
+    "label": "Campra",
+    "lat": 46.5199778,
+    "lon": 8.8772581,
+    "source": "region"
+  },
+  "Castrisch": {
+    "label": "Castrisch",
+    "lat": 46.7758985,
+    "lon": 9.2311737,
+    "source": "region"
+  },
+  "Champéry": {
+    "label": "Champéry",
+    "lat": 46.1756791,
+    "lon": 6.8687665,
+    "source": "region"
+  },
+  "Charmey - Im Fang - Jaun": {
+    "label": "Im Fang",
+    "lat": 46.5981509,
+    "lon": 7.2366231,
+    "source": "region"
+  },
+  "Davos Klosters": {
+    "label": "Langlaufzentrum",
+    "lat": 46.7984694,
+    "lon": 9.8343971,
+    "source": "trail"
+  },
+  "Diemtigtal - Grimmialp": {
+    "label": "Grimmialp",
+    "lat": 46.57316,
+    "lon": 7.4851984,
+    "source": "region"
+  },
+  "Disentis - Sumvitg - Trun / Surselva": {
+    "label": "Disentis/Mustér",
+    "lat": 46.7041748,
+    "lon": 8.8549785,
+    "source": "region"
+  },
+  "Ebnat-Kappel Scherb/Hemberg Panoramaloipe": {
+    "label": "Scherb",
+    "lat": 47.2766539,
+    "lon": 9.1599413,
+    "source": "region"
+  },
+  "Eigenthal / Schwarzenberg": {
+    "label": "Loipe Rettungspunkt Eigenthal - Buechstäg",
+    "lat": 46.9950999,
+    "lon": 8.2263714,
+    "source": "trail"
+  },
+  "Einsiedeln / Bolzberg - Trachslau": {
+    "label": "Loipe Bolzberg",
+    "lat": 47.1236168,
+    "lon": 8.7373137,
+    "source": "trail"
+  },
+  "Einsiedeln / Loipe Schwedentritt": {
+    "label": "Loipe Bolzberg",
+    "lat": 47.1236168,
+    "lon": 8.7373137,
+    "source": "trail"
+  },
+  "Elm Ferienregion": {
+    "label": "Elm",
+    "lat": 46.9188827,
+    "lon": 9.1718971,
+    "source": "region"
+  },
+  "Engadin St. Moritz": {
+    "label": "St. Moritz",
+    "lat": 46.4978958,
+    "lon": 9.8392428,
+    "source": "region"
+  },
+  "Engelberg - Titlis": {
+    "label": "Loipe Rettungspunkt Sonnen Loipe",
+    "lat": 46.8173836,
+    "lon": 8.4122071,
+    "source": "trail"
+  },
+  "Engstligenalp": {
+    "label": "Engstligenalp",
+    "lat": 46.4464835,
+    "lon": 7.5648635,
+    "source": "region"
+  },
+  "Ennetbühl - Rietbad": {
+    "label": "Ennetbühl",
+    "lat": 47.2409835,
+    "lon": 9.2115918,
+    "source": "region"
+  },
+  "Escholzmatt - Marbach - Bumbach": {
+    "label": "Loipe Rettungspunkt 01 Bahnübergang Landi",
+    "lat": 46.9142601,
+    "lon": 7.9368645,
+    "source": "trail"
+  },
+  "Ferienregion Gstaad": {
+    "label": "Gstaad",
+    "lat": 46.4721619,
+    "lon": 7.288748,
+    "source": "region"
+  },
+  "Finsterwald": {
+    "label": "Finsterwald",
+    "lat": 46.9771413,
+    "lon": 8.1041317,
+    "source": "region"
+  },
+  "First Kyburg": {
+    "label": "Loipe First–Kyburg",
+    "lat": 47.4410586,
+    "lon": 8.7389992,
+    "source": "trail"
+  },
+  "Flumserberg": {
+    "label": "Flumserberg",
+    "lat": 47.0828502,
+    "lon": 9.2765899,
+    "source": "region"
+  },
+  "Froideville": {
+    "label": "Froideville",
+    "lat": 46.6012433,
+    "lon": 6.6816355,
+    "source": "region"
+  },
+  "Gadmen - Haslital": {
+    "label": "Gadmen",
+    "lat": 46.7035822,
+    "lon": 8.3801308,
+    "source": "region"
+  },
+  "Gantrisch": {
+    "label": "Gantrisch",
+    "lat": 46.7046865,
+    "lon": 7.450763,
+    "source": "region"
+  },
+  "Glarnerland Langlaufloipen Töditritt": {
+    "label": "Glarnerland",
+    "lat": 47.1371776,
+    "lon": 9.051449,
+    "source": "region"
+  },
+  "Goms / Obergoms": {
+    "label": "Sport-Gardarobe Oberwald Langlauf",
+    "lat": 46.5301829,
+    "lon": 8.3446366,
+    "source": "trail"
+  },
+  "Gonten": {
+    "label": "Gonten",
+    "lat": 47.326177,
+    "lon": 9.3428845,
+    "source": "region"
+  },
+  "Grindelwald": {
+    "label": "Grindelwald",
+    "lat": 46.6242733,
+    "lon": 8.0367462,
+    "source": "region"
+  },
+  "Grüsch Danusa": {
+    "label": "Grüsch",
+    "lat": 46.9791866,
+    "lon": 9.6471438,
+    "source": "region"
+  },
+  "Habkern - Lombachalp": {
+    "label": "Habkern",
+    "lat": 46.7276046,
+    "lon": 7.8646663,
+    "source": "region"
+  },
+  "Heiden + Langenegg-Bensol": {
+    "label": "Heiden",
+    "lat": 47.4421715,
+    "lon": 9.532089,
+    "source": "region"
+  },
+  "Hittnau": {
+    "label": "Stoffel-Loipe Hittnau",
+    "lat": 47.3650414,
+    "lon": 8.8302964,
+    "source": "trail"
+  },
+  "Jaunpass - Boltigen / Simmental": {
+    "label": "Jaunpass",
+    "lat": 46.5921915,
+    "lon": 7.3382583,
+    "source": "region"
+  },
+  "Jungfrau Region / Lauterbrunnen": {
+    "label": "Lauterbrunnen",
+    "lat": 46.5939043,
+    "lon": 7.9078016,
+    "source": "region"
+  },
+  "Kalthof - Wiliberg": {
+    "label": "Start und Ziel Loipe Kalthof, 5053 Staffelbach",
+    "lat": 47.2767549,
+    "lon": 8.0269213,
+    "source": "trail"
+  },
+  "Kandersteg - Sunnbüel - Oeschinen": {
+    "label": "Kandersteg",
+    "lat": 46.4975866,
+    "lon": 7.6756638,
+    "source": "manual"
+  },
+  "Kirchberg": {
+    "label": "Kirchberg BE",
+    "lat": 47.085166,
+    "lon": 7.5815694,
+    "source": "region"
+  },
+  "L'Auberson": {
+    "label": "L’Auberson",
+    "lat": 46.8182795,
+    "lon": 6.4617052,
+    "source": "region"
+  },
+  "Langis / Glaubenberg": {
+    "label": "Loipe Rettungspunkt 01 Langis Hotel",
+    "lat": 46.8930032,
+    "lon": 8.1261545,
+    "source": "trail"
+  },
+  "Langnau / Trub": {
+    "label": "Langnau",
+    "lat": 47.2876627,
+    "lon": 8.5372813,
+    "source": "region"
+  },
+  "Lenk-Simmental": {
+    "label": "Lenk",
+    "lat": 46.4558879,
+    "lon": 7.4416976,
+    "source": "region"
+  },
+  "Lenzerheide": {
+    "label": "Lenzerheide",
+    "lat": 46.7280297,
+    "lon": 9.5584408,
+    "source": "region"
+  },
+  "Les Diablerets": {
+    "label": "Les Diablerets",
+    "lat": 46.3511021,
+    "lon": 7.1566435,
+    "source": "region"
+  },
+  "Les Pléiades - Les Tenasses": {
+    "label": "Les Pléiades",
+    "lat": 46.4820859,
+    "lon": 6.9092392,
+    "source": "region"
+  },
+  "Les Prés-d`Orvin - Chasseral": {
+    "label": "Langlaufzentrum",
+    "lat": 47.1462837,
+    "lon": 7.1502796,
+    "source": "trail"
+  },
+  "Linden": {
+    "label": "Linden",
+    "lat": 46.8484982,
+    "lon": 7.6771267,
+    "source": "region"
+  },
+  "Lindenberg / Horben": {
+    "label": "Lindenberg",
+    "lat": 47.0830792,
+    "lon": 7.9678694,
+    "source": "region"
+  },
+  "Lumnezia": {
+    "label": "Lumnezia",
+    "lat": 46.6623361,
+    "lon": 9.0875276,
+    "source": "region"
+  },
+  "Lötschental": {
+    "label": "Lötschental",
+    "lat": 46.4112449,
+    "lon": 7.8031048,
+    "source": "region"
+  },
+  "Magglingen": {
+    "label": "Magglingen",
+    "lat": 47.14025,
+    "lon": 7.215883,
+    "source": "region"
+  },
+  "Melchsee-Frutt": {
+    "label": "Melchsee-Frutt",
+    "lat": 46.7741051,
+    "lon": 8.2695375,
+    "source": "region"
+  },
+  "Menzingen": {
+    "label": "Menzingen",
+    "lat": 47.178291,
+    "lon": 8.5899339,
+    "source": "region"
+  },
+  "Moosalpregion": {
+    "label": "Moosalpregion",
+    "lat": 46.2611541,
+    "lon": 7.8260052,
+    "source": "region"
+  },
+  "Morgins": {
+    "label": "Morgins",
+    "lat": 46.2376589,
+    "lon": 6.8581016,
+    "source": "region"
+  },
+  "Muotathal": {
+    "label": "Muotathal",
+    "lat": 46.974668,
+    "lon": 8.7658029,
+    "source": "region"
+  },
+  "Mythenregion - Oberberg": {
+    "label": "Oberberg",
+    "lat": 47.0943716,
+    "lon": 8.6837619,
+    "source": "region"
+  },
+  "Nods - Les Prés Vaillons": {
+    "label": "Nods",
+    "lat": 47.1130122,
+    "lon": 7.0818275,
+    "source": "region"
+  },
+  "Obersaxen Mundaun": {
+    "label": "Obersaxen-Mundaun",
+    "lat": 46.7235762,
+    "lon": 9.0691602,
+    "source": "region"
+  },
+  "Oberwil / Simmental": {
+    "label": "Oberwil im Simmental",
+    "lat": 46.6572051,
+    "lon": 7.4358295,
+    "source": "region"
+  },
+  "Panoramaloipe Gibswil / am Bachtel": {
+    "label": "Gibswil",
+    "lat": 47.3130044,
+    "lon": 8.9132336,
+    "source": "region"
+  },
+  "Ricken": {
+    "label": "Ricken",
+    "lat": 47.26273,
+    "lon": 9.0443388,
+    "source": "region"
+  },
+  "Rickenbach": {
+    "label": "Rickenbach ZH",
+    "lat": 47.5523398,
+    "lon": 8.7962716,
+    "source": "region"
+  },
+  "Rigi Kaltbad": {
+    "label": "Rigi Kaltbad",
+    "lat": 47.0447063,
+    "lon": 8.4661769,
+    "source": "region"
+  },
+  "Rothenthurm": {
+    "label": "Sport-Gardarobe Rotenthurm Langlauf",
+    "lat": 47.1055817,
+    "lon": 8.6746636,
+    "source": "trail"
+  },
+  "Römerswil / Herlisberg": {
+    "label": "Römerswil LU",
+    "lat": 47.168923,
+    "lon": 8.2441972,
+    "source": "region"
+  },
+  "Saastal - Saas-Grund - Saas-Almagell - Saas-Balen": {
+    "label": "Saas-Fee",
+    "lat": 46.107342,
+    "lon": 7.9247055,
+    "source": "region"
+  },
+  "Sainte-Croix / Les Rasses": {
+    "label": "Sainte-Croix",
+    "lat": 46.822522,
+    "lon": 6.5009286,
+    "source": "region"
+  },
+  "Samnaun": {
+    "label": "Samnaun",
+    "lat": 46.9442417,
+    "lon": 10.3600844,
+    "source": "region"
+  },
+  "San Bernardino": {
+    "label": "San Bernardino",
+    "lat": 46.4626607,
+    "lon": 9.1923326,
+    "source": "region"
+  },
+  "Savognin Bivio / Val Surses": {
+    "label": "Val Beiva",
+    "lat": 46.4622318,
+    "lon": 9.6404695,
+    "source": "region"
+  },
+  "Schaffhausen - Randen / Eschheimertal": {
+    "label": "Langlauf Schaffhausen",
+    "lat": 47.7340169,
+    "lon": 8.5747,
+    "source": "trail"
+  },
+  "Schauenberg / Huggenberg - Elgg": {
+    "label": "Schauenberg",
+    "lat": 47.2540762,
+    "lon": 8.4581925,
+    "source": "region"
+  },
+  "Schwanden - Sigriswil - Justistal": {
+    "label": "Schwanden",
+    "lat": 47.1425977,
+    "lon": 9.1412884,
+    "source": "region"
+  },
+  "Sedrun Nordic": {
+    "label": "Sedrun",
+    "lat": 46.6809591,
+    "lon": 8.7762198,
+    "source": "region"
+  },
+  "Seebodenalp": {
+    "label": "Seebodenalp",
+    "lat": 47.0628099,
+    "lon": 8.4683552,
+    "source": "region"
+  },
+  "Sparenmoos - Zweisimmen/Gstaad": {
+    "label": "Sparenmoos",
+    "lat": 46.5511623,
+    "lon": 7.3396399,
+    "source": "region"
+  },
+  "Speicher": {
+    "label": "Speicher",
+    "lat": 47.4126429,
+    "lon": 9.4424912,
+    "source": "region"
+  },
+  "Splügen / Rheinwald (Ferienregion Viamala)": {
+    "label": "Splügen",
+    "lat": 46.553071,
+    "lon": 9.3234097,
+    "source": "region"
+  },
+  "St-George": {
+    "label": "Saint-George",
+    "lat": 46.5138321,
+    "lon": 6.2602719,
+    "source": "region"
+  },
+  "Steg/Valüna in Liechtenstein": {
+    "label": "Steg",
+    "lat": 47.1125814,
+    "lon": 9.576657,
+    "source": "region"
+  },
+  "Stoos": {
+    "label": "Stoos",
+    "lat": 46.9773638,
+    "lon": 8.6666433,
+    "source": "region"
+  },
+  "Studen / Unteriberg": {
+    "label": "Loipen-Winterwanderwege",
+    "lat": 47.073358,
+    "lon": 8.8352961,
+    "source": "trail"
+  },
+  "Sörenberg - Salwideli": {
+    "label": "Sörenberg",
+    "lat": 46.8221657,
+    "lon": 8.0349311,
+    "source": "region"
+  },
+  "Taminatal - St. Margrethenberg": {
+    "label": "St. Margrethenberg",
+    "lat": 46.9794171,
+    "lon": 9.5110466,
+    "source": "region"
+  },
+  "Tierfed - Linthal": {
+    "label": "Tierfed",
+    "lat": 46.8810337,
+    "lon": 8.9838788,
+    "source": "region"
+  },
+  "Trin - Flims - Laax - Sagogn": {
+    "label": "Langlaufzentrum Prau Davon",
+    "lat": 46.8298258,
+    "lon": 9.3471046,
+    "source": "trail"
+  },
+  "Täsch - Zermatt / Matterhorn": {
+    "label": "Täsch",
+    "lat": 46.0676751,
+    "lon": 7.7770173,
+    "source": "region"
+  },
+  "Unterengadin": {
+    "label": "Scuol",
+    "lat": 46.7976371,
+    "lon": 10.2996234,
+    "source": "manual"
+  },
+  "Unterschächen": {
+    "label": "Raiffeisen Langlauf Zentrum",
+    "lat": 46.8637561,
+    "lon": 8.7670459,
+    "source": "trail"
+  },
+  "Urnerboden / Gulispur": {
+    "label": "Urnerboden",
+    "lat": 46.8894938,
+    "lon": 8.9017644,
+    "source": "region"
+  },
+  "Urnäsch": {
+    "label": "Urnäsch",
+    "lat": 47.3178621,
+    "lon": 9.2834506,
+    "source": "region"
+  },
+  "Val Müstair": {
+    "label": "Val Müstair",
+    "lat": 46.6106746,
+    "lon": 10.3745205,
+    "source": "region"
+  },
+  "Verbier / Val Bagnes": {
+    "label": "Verbier",
+    "lat": 46.0961011,
+    "lon": 7.2286765,
+    "source": "region"
+  },
+  "Vättis / Taminatal": {
+    "label": "Vättis",
+    "lat": 46.9098162,
+    "lon": 9.4415215,
+    "source": "region"
+  },
+  "Waldweid - Wasserfallen": {
+    "label": "Waldweid",
+    "lat": 47.4092576,
+    "lon": 8.8454572,
+    "source": "region"
+  },
+  "Weissenstein / Solothurn": {
+    "label": "Weissenstein",
+    "lat": 47.2531649,
+    "lon": 7.5080204,
+    "source": "region"
+  },
+  "Weisslingen / Lendikon": {
+    "label": "Lendikon",
+    "lat": 47.4258059,
+    "lon": 8.779962,
+    "source": "region"
+  },
+  "Zugerberg": {
+    "label": "Zugerberg",
+    "lat": 47.1437602,
+    "lon": 8.5337843,
+    "source": "region"
+  }
+}
