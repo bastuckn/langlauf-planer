@@ -203,6 +203,12 @@
     "lon": 7.9368645,
     "source": "trail"
   },
+  "Evolène - Les Haudères - Arolla": {
+    "label": "Evolène",
+    "lat": 46.1129048,
+    "lon": 7.4958022,
+    "source": "region"
+  },
   "Ferienregion Gstaad": {
     "label": "Gstaad",
     "lat": 46.4721619,

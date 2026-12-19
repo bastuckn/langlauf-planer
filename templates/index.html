@@ -43,6 +43,10 @@
       <label><input type="radio" name="technique" value="skating" {% if technique == 'skating' %}checked{% endif %}><span>Skating</span></label>
       <label><input type="radio" name="technique" value="classic" {% if technique == 'classic' %}checked{% endif %}><span>Klassisch</span></label>
     </div>
+    <div class="seg">
+      <label><input type="radio" name="mode" value="driving" {% if mode == 'driving' %}checked{% endif %}><span>Auto</span></label>
+      <label><input type="radio" name="mode" value="transit" {% if mode == 'transit' %}checked{% endif %}><span>ÖV</span></label>
+    </div>
     <button type="submit">Offene Loipen suchen</button>
   </form>
 
@@ -51,7 +55,11 @@
   {% if rows is not none %}
     <p class="meta">
       {{ rows|length }} offene Gebiete ab {{ origin.name or address }} · geladen in {{ "%.1f"|format(seconds) }} s<br>
+      {% if mode == 'transit' %}
+      ÖV inkl. Fussweg, schnellste der nächsten Verbindungen ab {{ when.strftime("%d.%m., %H:%M") }} Uhr.
+      {% else %}
       Fahrzeiten ohne Verkehr (OpenStreetMap). Live-Zeit: auf «Route» tippen.
+      {% endif %}
     </p>
     <ol>
     {% for r in rows %}
@@ -59,7 +67,7 @@
         <span class="name">{{ r.name }}</span>
         <span class="time">{% if r.minutes is not none %}{{ (r.minutes // 60)|int }}:{{ "%02d"|format((r.minutes % 60)|int) }} h{% else %}–{% endif %}</span>
         <span class="km">{{ "%g"|format(r.open_km) }} von {{ "%g"|format(r.total_km) }} km offen</span>
-        <span class="sub" style="text-align:right">{% if r.distance_km %}{{ r.distance_km|round|int }} km{% endif %}</span>
+        <span class="sub" style="text-align:right">{% if r.departure %}ab {{ r.departure }} · {{ r.transfers }}× umsteigen{% elif mode == 'transit' %}keine Verbindung gefunden{% elif r.distance_km %}{{ r.distance_km|round|int }} km{% endif %}</span>
         <span class="sub" style="grid-column:1/-1">Bericht: {{ r.report_date }} · Ziel: {{ r.start_label }}{% if r.start_is_region %} (Ortszentrum){% endif %}</span>
         <span class="links">
           <a href="{{ r.maps }}" target="_blank">Route (Google Maps)</a>

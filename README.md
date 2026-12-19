@@ -1,6 +1,6 @@
 # Langlauf-Planer (MVP)
 
-Lists Swiss cross-country ski areas with open trails (from bergfex.ch), sorted by driving time from your address.
+Lists Swiss cross-country ski areas with open trails (from bergfex.ch), sorted by travel time (car or public transport) from your address.
 
 ## Setup (once)
 
@@ -14,13 +14,15 @@ Lists Swiss cross-country ski areas with open trails (from bergfex.ch), sorted b
 
 Open http://localhost:8000. On your iPhone (same Wi-Fi): http://<computer-IP>:8000
 (find the IP with `hostname -I`). In Safari: Share -> "Add to Home Screen".
-The last address and technique are remembered.
+The last address, technique and travel mode are remembered.
 
 ## Files
 
 - `bergfex.py`  - reads the trail report table (cached 15 min)
 - `places.py`   - finds a start point per region, stored in `places.json`
 - `routing.py`  - driving times via the free OSRM server (no live traffic)
+- `transit.py`  - public transport times via transport.opendata.ch (leaving now, or at 08:00
+  next morning when you search after 14:00)
 - `app.py`, `templates/index.html` - the web page
 
 ## Fixing a start point
