@@ -16,6 +16,13 @@ Open http://localhost:8000. On your iPhone (same Wi-Fi): http://<computer-IP>:80
 (find the IP with `hostname -I`). In Safari: Share -> "Add to Home Screen".
 The last address, technique and travel mode are remembered.
 
+## Sorting
+
+- **Reisezeit**: shortest travel time first
+- **Offene km**: most open km first
+- **Smart**: open km per hour of one-way travel time. The km are capped at what you ski in a day
+  (set it in the field that appears), so huge areas don't win just because of their size.
+
 ## Files
 
 - `bergfex.py`  - reads the trail report table (cached 15 min)

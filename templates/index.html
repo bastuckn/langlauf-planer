@@ -14,6 +14,8 @@
     main { max-width: 640px; margin: 0 auto; padding: 16px; }
     h1 { font-size: 1.3rem; margin: 4px 0 12px; }
     form { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+    input[type=number] { width:5em; font-size:16px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; }
+    [hidden] { display:none !important; }
     input[type=text] { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:8px; }
     .seg { display:flex; gap:8px; margin:10px 0; }
     .seg label { flex:1; text-align:center; padding:9px; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
@@ -61,13 +63,23 @@
       Fahrzeiten ohne Verkehr (OpenStreetMap). Live-Zeit: auf «Route» tippen.
       {% endif %}
     </p>
-    <ol>
+    <div class="seg" id="sort">
+      <label><input type="radio" name="sort" value="time" checked><span>Reisezeit</span></label>
+      <label><input type="radio" name="sort" value="km"><span>Offene km</span></label>
+      <label><input type="radio" name="sort" value="smart"><span>Smart</span></label>
+    </div>
+    <div id="smart" hidden>
+      <label>So viel laufe ich pro Tag: <input type="number" id="day-km" min="1" step="1" value="20" inputmode="decimal"> km</label>
+      <p class="meta">Offene km (höchstens dein Tagesziel) pro Stunde Reisezeit, einfacher Weg.</p>
+    </div>
+    <ol id="results">
     {% for r in rows %}
-      <li>
+      <li data-km="{{ r.open_km }}" data-minutes="{{ r.minutes if r.minutes is not none else '' }}">
         <span class="name">{{ r.name }}</span>
         <span class="time">{% if r.minutes is not none %}{{ (r.minutes // 60)|int }}:{{ "%02d"|format((r.minutes % 60)|int) }} h{% else %}–{% endif %}</span>
         <span class="km">{{ "%g"|format(r.open_km) }} von {{ "%g"|format(r.total_km) }} km offen</span>
         <span class="sub" style="text-align:right">{% if r.departure %}ab {{ r.departure }} · {{ r.transfers }}× umsteigen{% elif mode == 'transit' %}keine Verbindung gefunden{% elif r.distance_km %}{{ r.distance_km|round|int }} km{% endif %}</span>
+        <span class="score" style="grid-column:1/-1" hidden></span>
         <span class="sub" style="grid-column:1/-1">Bericht: {{ r.report_date }} · Ziel: {{ r.start_label }}{% if r.start_is_region %} (Ortszentrum){% endif %}</span>
         <span class="links">
           <a href="{{ r.maps }}" target="_blank">Route (Google Maps)</a>
@@ -79,5 +91,51 @@
     {% if missing %}<p class="meta">Kein Startpunkt gefunden für: {{ missing|join(", ") }}</p>{% endif %}
   {% endif %}
 </main>
+{% if rows %}
+<script>
+  // Sorts the loaded results in the browser; the choice is remembered on this device.
+  const list = document.getElementById("results");
+  const dayKm = document.getElementById("day-km");
+  const areas = [...list.children].map(el => ({
+    el,
+    km: Number(el.dataset.km),
+    minutes: el.dataset.minutes === "" ? Infinity : Number(el.dataset.minutes),  // no route: last
+  }));
+
+  const saved = JSON.parse(localStorage.getItem("sort") || "{}");
+  if (saved.dayKm > 0) dayKm.value = saved.dayKm;
+  const savedRadio = document.querySelector(`#sort input[value="${saved.by}"]`);
+  if (savedRadio) savedRadio.checked = true;
+
+  const byTime = (a, b) => a.minutes === b.minutes ? 0 : a.minutes - b.minutes;
+  const compare = {
+    time: byTime,
+    km: (a, b) => b.km - a.km || byTime(a, b),
+    smart: (a, b) => b.score - a.score || byTime(a, b),
+  };
+
+  function sortAreas() {
+    const by = document.querySelector("#sort input:checked").value;
+    const smart = by === "smart";
+    document.getElementById("smart").hidden = !smart;
+    const limit = Number(dayKm.value);
+    if (smart && !(limit > 0)) return;  // field is empty while typing: keep the current order
+
+    for (const a of areas) {
+      a.score = Math.min(a.km, limit) / (Math.max(a.minutes, 1) / 60);
+      const label = a.el.querySelector(".score");
+      label.hidden = !smart || a.minutes === Infinity;
+      label.textContent = `${a.score.toFixed(1)} km pro Stunde Reisezeit`;
+    }
+    areas.sort(compare[by]);
+    list.append(...areas.map(a => a.el));
+    localStorage.setItem("sort", JSON.stringify({ by, dayKm: limit > 0 ? limit : 20 }));
+  }
+
+  document.getElementById("sort").addEventListener("change", sortAreas);
+  dayKm.addEventListener("input", sortAreas);
+  sortAreas();
+</script>
+{% endif %}
 </body>
 </html>
