@@ -33,23 +33,23 @@ COUNTRIES = {"CH", "LI"}
 
 
 def geocode(query: str) -> list[dict]:
-    """Search OpenStreetMap (via Photon). Returns Swiss/Liechtenstein hits:
-    [{name, lat, lon, is_place}, ...], best first."""
-    for attempt in range(5):  # the free server is sometimes busy or unreachable: wait and retry
-        try:
-            resp = requests.get(
-                PHOTON_URL,
-                params={"q": query, "limit": 8, "bbox": SWISS_BBOX},
-                headers=HEADERS,
-                timeout=15,
-            )
-        except requests.ConnectionError:
-            if attempt == 4:
-                raise
-        else:
-            if resp.status_code not in (429, 502, 503, 504):
-                break
-        time.sleep(5 * (attempt + 1))
+    """Search OpenStreetMap. Returns Swiss/Liechtenstein hits:
+    [{name, lat, lon, is_place}, ...], best first.
+
+    Tries Photon first; if it is busy or unreachable, falls back to Nominatim."""
+    try:
+        return _geocode_photon(query)
+    except requests.RequestException:
+        return _geocode_nominatim(query)
+
+
+def _geocode_photon(query: str) -> list[dict]:
+    resp = requests.get(
+        PHOTON_URL,
+        params={"q": query, "limit": 8, "bbox": SWISS_BBOX},
+        headers=HEADERS,
+        timeout=10,
+    )
     resp.raise_for_status()
     out = []
     for f in resp.json().get("features", []):
@@ -67,6 +67,35 @@ def geocode(query: str) -> list[dict]:
             }
         )
     return out
+
+
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+PLACE_TYPES = {"city", "town", "village", "hamlet", "suburb", "locality", "municipality", "isolated_dwelling"}
+
+
+def _geocode_nominatim(query: str) -> list[dict]:
+    """Fallback geocoder. Usage policy: max. 1 request per second, which places.py respects."""
+    resp = requests.get(
+        NOMINATIM_URL,
+        params={
+            "q": query,
+            "format": "jsonv2",
+            "limit": 8,
+            "countrycodes": "ch,li",
+        },
+        headers=HEADERS,
+        timeout=15,
+    )
+    resp.raise_for_status()
+    return [
+        {
+            "name": hit.get("name") or "",
+            "lat": float(hit["lat"]),
+            "lon": float(hit["lon"]),
+            "is_place": hit.get("addresstype") in PLACE_TYPES,
+        }
+        for hit in resp.json()
+    ]
 
 
 def _distance_km(a: dict, b: dict) -> float:
