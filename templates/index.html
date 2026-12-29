@@ -22,6 +22,13 @@
     .seg input { display:none; }
     .seg input:checked + span { font-weight:600; color:var(--accent); }
     .seg label:has(input:checked) { border-color:var(--accent); background:#eef4ff; }
+    button:disabled { opacity:.85; }
+    .spinner { display:inline-block; width:1em; height:1em; margin-right:.5em; vertical-align:-.15em;
+               border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%;
+               animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    #output.stale { opacity:.35; pointer-events:none; transition:opacity .2s; }
+    .loading-note { color:var(--muted); font-size:.85rem; margin:10px 2px 0; }
     button { width:100%; font-size:16px; padding:11px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; }
     .meta { color:var(--muted); font-size:.85rem; margin:12px 2px; }
     .error { background:#fdecea; color:#8a1c12; padding:10px; border-radius:8px; margin-top:12px; }
@@ -40,7 +47,7 @@
 <body>
 <main>
   <h1>Langlauf-Planer</h1>
-  <form method="get">
+  <form method="get" id="search">
     <input type="text" name="address" value="{{ address }}" placeholder="Startadresse, z.B. Bahnhofplatz Bern" required>
     <div class="seg">
       <label><input type="radio" name="technique" value="skating" {% if technique == 'skating' %}checked{% endif %}><span>Skating</span></label>
@@ -50,9 +57,11 @@
       <label><input type="radio" name="mode" value="driving" {% if mode == 'driving' %}checked{% endif %}><span>Auto</span></label>
       <label><input type="radio" name="mode" value="transit" {% if mode == 'transit' %}checked{% endif %}><span>ÖV</span></label>
     </div>
-    <button type="submit">Offene Loipen suchen</button>
+    <button type="submit" id="search-button">Offene Loipen suchen</button>
   </form>
+  <p class="loading-note" id="loading-note" hidden>ÖV-Verbindungen werden gesucht – das kann bis zu 30 Sekunden dauern.</p>
 
+  <div id="output">
   {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
   {% if rows is not none %}
@@ -91,6 +100,7 @@
     </ol>
     {% if missing %}<p class="meta">Kein Startpunkt gefunden für: {{ missing|join(", ") }}</p>{% endif %}
   {% endif %}
+  </div>
 </main>
 {% if rows %}
 <script>
@@ -138,5 +148,31 @@
   sortAreas();
 </script>
 {% endif %}
+<script>
+  // Show that a search is running: the page waits for the server until the results are ready.
+  const form = document.getElementById("search");
+  const button = document.getElementById("search-button");
+  const note = document.getElementById("loading-note");
+  const label = button.textContent;
+  let noteTimer;
+
+  form.addEventListener("submit", () => {
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner"></span>Suche läuft…';
+    document.getElementById("output").classList.add("stale");
+    if (form.elements.mode.value === "transit") {
+      noteTimer = setTimeout(() => { note.hidden = false; }, 3000);
+    }
+  });
+
+  // Going back restores the page as it was (iPhone Safari keeps it in memory): reset it.
+  window.addEventListener("pageshow", () => {
+    clearTimeout(noteTimer);
+    button.disabled = false;
+    button.textContent = label;
+    note.hidden = true;
+    document.getElementById("output").classList.remove("stale");
+  });
+</script>
 </body>
 </html>
