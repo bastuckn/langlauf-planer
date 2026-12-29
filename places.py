@@ -7,7 +7,9 @@ Search order, mirroring how you'd search by hand on a map:
   2. the region name itself (village / valley centre)
 
 Results are stored in places.json, which you can edit by hand: change lat/lon
-to your preferred parking lot and set "source" to "manual" so it is never overwritten.
+to the Nordic centre / trail start and set "source" to "manual" so it is never overwritten.
+An optional "parking": {"lat", "lon", "label"} is used for the car instead (public transport
+always goes to lat/lon).
 """
 
 import json

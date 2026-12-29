@@ -43,16 +43,19 @@ def build_results(address: str, technique: str, mode: str, when: datetime) -> tu
     located = [r for r in open_regions if start_points[r.name]]
     missing = [r.name for r in open_regions if not start_points[r.name]]
 
+    # Public transport goes to the Nordic centre / trail start, the car to its parking if known.
     points = [start_points[r.name] for r in located]
+    if mode != "transit":
+        points = [p.get("parking", p) for p in points]
     if mode == "transit":
         trips = transit.transit_times(origin, points, when)
     else:
         trips = [{"minutes": m, "distance_km": km} for m, km in routing.drive_times(origin, points)]
 
     rows = []
-    for region, trip in zip(located, trips):
-        point = start_points[region.name]
+    for region, point, trip in zip(located, points, trips):
         trip = trip or {}
+        main = start_points[region.name]
         rows.append(
             {
                 "name": region.name,
@@ -65,7 +68,9 @@ def build_results(address: str, technique: str, mode: str, when: datetime) -> tu
                 "departure": trip.get("departure"),
                 "transfers": trip.get("transfers"),
                 "start_label": point["label"],
-                "start_is_region": point["source"] == "region",
+                "start_is_region": point.get("source") == "region",
+                # car-free resort: after parking at the valley station you continue by mountain railway
+                "lift_to": main["label"] if point.get("lift") else None,
                 "maps": maps_link(origin, point, mode),
             }
         )

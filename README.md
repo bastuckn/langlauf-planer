@@ -34,7 +34,21 @@ The last address, technique and travel mode are remembered.
 
 ## Fixing a start point
 
-Open `places.json`, find the region, put in the lat/lon of your preferred parking lot
-(right-click on the spot in Google Maps to copy the coordinates) and set `"source": "manual"`.
+Open `places.json` and find the region. `lat`/`lon`/`label` is the main entry point (usually the
+Nordic centre), used for public transport. An optional `parking` with its own `lat`/`lon`/`label`
+is used for the car; without it the car goes to the main point too. Copy coordinates by
+right-clicking the spot in Google Maps, and set `"source": "manual"` so it is never overwritten.
+
+Example:
+
+    "Melchsee-Frutt": {
+      "lat": 46.77591, "lon": 8.26917, "label": "Melchsee-Frutt Bergstation",
+      "parking": {"lat": 46.80226, "lon": 8.27936, "label": "Talstation Stöckalp", "lift": true},
+      "source": "manual"
+    }
+
+`"lift": true` marks a parking lot at a valley station: the car time then shows "+ Bahn",
+because you still take the mountain railway up to the main point.
+
 `"source": "region"` means no trail was found and the village/valley centre is used.
 To look a region up again, delete its entry and restart.

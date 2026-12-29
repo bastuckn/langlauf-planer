@@ -30,6 +30,7 @@
          display:grid; grid-template-columns: 1fr auto; gap:2px 12px; }
     .name { font-weight:600; }
     .time { font-weight:700; font-size:1.1rem; text-align:right; }
+    .lift { font-weight:600; font-size:.8rem; color:var(--accent); }
     .km { color:var(--fg); }
     .sub { color:var(--muted); font-size:.85rem; }
     .links { grid-column: 1 / -1; display:flex; gap:14px; margin-top:6px; font-size:.9rem; }
@@ -76,11 +77,11 @@
     {% for r in rows %}
       <li data-km="{{ r.open_km }}" data-minutes="{{ r.minutes if r.minutes is not none else '' }}">
         <span class="name">{{ r.name }}</span>
-        <span class="time">{% if r.minutes is not none %}{{ (r.minutes // 60)|int }}:{{ "%02d"|format((r.minutes % 60)|int) }} h{% else %}–{% endif %}</span>
+        <span class="time">{% if r.minutes is not none %}{{ (r.minutes // 60)|int }}:{{ "%02d"|format((r.minutes % 60)|int) }} h{% if r.lift_to %} <span class="lift" title="Danach mit der Bergbahn weiter">+ Bahn</span>{% endif %}{% else %}–{% endif %}</span>
         <span class="km">{{ "%g"|format(r.open_km) }} von {{ "%g"|format(r.total_km) }} km offen</span>
         <span class="sub" style="text-align:right">{% if r.departure %}ab {{ r.departure }} · {{ r.transfers }}× umsteigen{% elif mode == 'transit' %}keine Verbindung gefunden{% elif r.distance_km %}{{ r.distance_km|round|int }} km{% endif %}</span>
         <span class="score" style="grid-column:1/-1" hidden></span>
-        <span class="sub" style="grid-column:1/-1">Bericht: {{ r.report_date }} · Ziel: {{ r.start_label }}{% if r.start_is_region %} (Ortszentrum){% endif %}</span>
+        <span class="sub" style="grid-column:1/-1">Bericht: {{ r.report_date }} · Ziel: {{ r.start_label }}{% if r.start_is_region %} (Ortszentrum){% endif %}{% if r.lift_to %} · danach Bergbahn nach {{ r.lift_to }}, Bahnfahrt nicht eingerechnet{% endif %}</span>
         <span class="links">
           <a href="{{ r.maps }}" target="_blank">Route (Google Maps)</a>
           <a href="{{ r.url }}" target="_blank">bergfex</a>
